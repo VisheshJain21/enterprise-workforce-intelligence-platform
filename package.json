@@ -1,0 +1,16 @@
+{
+  "name": "nexus-workforce-frontend",
+  "version": "1.0.0",
+  "description": "Nexus Enterprise Workforce Intelligence Platform — Frontend",
+  "private": true,
+  "scripts": {
+    "build":    "node build.js",
+    "dev":      "node dev-server.js",
+    "mock-api": "node mock-backend.js",
+    "start":    "node mock-backend.js & node dev-server.js",
+    "lint":     "echo 'No linting configured for plain HTML/JS'"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}

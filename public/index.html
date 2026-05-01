@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nexus — Enterprise Workforce Intelligence Platform with real-time RFID attendance, AI analytics, and HR automation.">
+    <title>Nexus | Enterprise Workforce Intelligence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <!-- Injected by build.js from env vars (NEXUS_API_BASE, NEXUS_WS_URL) -->
+    <script src="/assets/js/config.js"></script>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════
+     LOGIN SCREEN
+═══════════════════════════════════════════════ -->
+<div id="login-screen" class="auth-wrapper">
+    <div class="glass-card login-card">
+        <div class="text-center mb-4">
+            <div class="login-logo"><i class='bx bx-hive' style="color:#fff"></i></div>
+            <h2 class="fw-bold mt-2" style="letter-spacing:2px">NEXUS</h2>
+            <p class="text-muted" style="font-size:.85rem">Enterprise Workforce Intelligence Platform</p>
+        </div>
+        <form id="login-form">
+            <div class="mb-3">
+                <label class="form-label text-muted" style="font-size:.8rem;font-weight:600;letter-spacing:.5px">EMAIL ADDRESS</label>
+                <input type="email" class="form-control glass-input" id="email" value="admin@enterprise.com" required autocomplete="email">
+            </div>
+            <div class="mb-4">
+                <label class="form-label text-muted" style="font-size:.8rem;font-weight:600;letter-spacing:.5px">PASSWORD</label>
+                <div class="position-relative">
+                    <input type="password" class="form-control glass-input" id="password" value="admin123" required autocomplete="current-password">
+                </div>
+            </div>
+            <button type="submit" class="btn glow-btn w-100 text-white py-2" id="login-btn">
+                Authenticate <i class='bx bx-right-arrow-alt'></i>
+            </button>
+            <div id="login-error" class="text-danger mt-3 text-center d-none" style="font-size:.85rem"></div>
+        </form>
+        <div class="text-center mt-4" style="font-size:.75rem;color:rgba(139,154,176,.5)">
+            JWT Secured · RFID Enabled · AI Powered
+        </div>
+    </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     DASHBOARD
+═══════════════════════════════════════════════ -->
+<div id="dashboard-screen" class="d-none">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-brand">
+            <i class='bx bx-hive' style="color:var(--primary)"></i>
+            <span>NEXUS</span>
+            <div class="brand-dot ms-auto"></div>
+        </div>
+
+        <ul class="sidebar-nav mt-1">
+            <li class="sidebar-section">Main</li>
+            <li class="active">
+                <a href="#" class="nav-link-item" data-view="dashboard" id="nav-dashboard">
+                    <i class='bx bx-grid-alt'></i> Dashboard
+                </a>
+            </li>
+            <li>
+                <a href="#" class="nav-link-item" data-view="attendance" id="nav-attendance">
+                    <i class='bx bx-user-check'></i> Attendance
+                </a>
+            </li>
+
+            <li class="sidebar-section">Intelligence</li>
+            <li>
+                <a href="#" class="nav-link-item" data-view="ai" id="nav-ai">
+                    <i class='bx bx-brain'></i> AI Insights
+                </a>
+            </li>
+            <li>
+                <a href="#" class="nav-link-item" data-view="reports" id="nav-reports">
+                    <i class='bx bx-file'></i> Reports
+                </a>
+            </li>
+
+            <li class="sidebar-section">Support</li>
+            <li>
+                <a href="#" class="nav-link-item" data-view="ticketing" id="nav-ticketing">
+                    <i class='bx bx-support'></i> Ticketing
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <a href="#" id="logout-btn"><i class='bx bx-log-out'></i> Sign Out</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <!-- Top Nav -->
+        <nav class="top-nav">
+            <h4 id="top-nav-title">Overview</h4>
+            <div class="d-flex align-items-center gap-3">
+                <div class="d-flex align-items-center gap-2"
+                     style="background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.2);border-radius:20px;padding:4px 12px;font-size:.78rem;color:#34d399">
+                    <span class="live-dot"></span> WebSocket Live
+                </div>
+                <div class="text-end">
+                    <h6 class="m-0 fw-600" id="user-name">—</h6>
+                    <small class="text-muted" id="user-role" style="font-size:.75rem"></small>
+                </div>
+                <img id="profile-img" src="https://ui-avatars.com/api/?name=Admin&background=4361ee&color=fff"
+                     class="profile-img" alt="Profile">
+            </div>
+        </nav>
+
+        <!-- ── VIEW: DASHBOARD ───────────────────────── -->
+        <div class="view-section" id="view-dashboard">
+
+            <!-- Stat Cards -->
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-md-3">
+                    <div class="glass-card stat-card">
+                        <div class="stat-icon bg-primary-soft" style="color:var(--primary)"><i class='bx bx-group'></i></div>
+                        <div>
+                            <div class="stat-number">1,245</div>
+                            <div class="stat-label">Total Employees</div>
+                            <div class="stat-trend trend-up">↑ 3.2%</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="glass-card stat-card">
+                        <div class="stat-icon bg-success-soft" style="color:var(--success)"><i class='bx bx-check-circle'></i></div>
+                        <div>
+                            <div class="stat-number">92%</div>
+                            <div class="stat-label">Present Today</div>
+                            <div class="stat-trend trend-up">↑ 1.5%</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="glass-card stat-card">
+                        <div class="stat-icon bg-warning-soft" style="color:var(--warning)"><i class='bx bx-time'></i></div>
+                        <div>
+                            <div class="stat-number">45</div>
+                            <div class="stat-label">Late Arrivals</div>
+                            <div class="stat-trend trend-down">↑ 12% risk</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="glass-card stat-card ai-glow">
+                        <div class="stat-icon bg-info-soft" style="color:var(--cyan)"><i class='bx bx-brain'></i></div>
+                        <div>
+                            <div class="stat-number text-gradient">Smart</div>
+                            <div class="stat-label">AI Active</div>
+                            <div class="stat-trend trend-flat">→ Stable</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts + AI -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-5">
+                    <div class="glass-card p-4 h-100">
+                        <div class="section-header">
+                            <span class="section-title">Weekly Attendance Trend</span>
+                            <small class="text-muted">This week</small>
+                        </div>
+                        <canvas id="attendanceChart" height="160"></canvas>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="glass-card p-4 h-100">
+                        <div class="section-header">
+                            <span class="section-title">By Department</span>
+                        </div>
+                        <canvas id="deptChart" height="180"></canvas>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="glass-card p-4 h-100 ai-panel">
+                        <div class="section-header">
+                            <span class="section-title"><i class='bx bx-sparkles' style="color:var(--warning)"></i> AI Insights</span>
+                            <button class="btn btn-sm btn-outline-light" id="refresh-ai" style="border-color:rgba(255,255,255,.1)">
+                                <i class='bx bx-refresh'></i>
+                            </button>
+                        </div>
+                        <div id="ai-content" style="font-size:.82rem;overflow-y:auto;max-height:220px">
+                            <div class="text-center text-muted py-3"><span class="spinner-border spinner-border-sm"></span> Loading…</div>
+                        </div>
+                        <hr style="border-color:rgba(255,255,255,.06);margin:1rem 0">
+                        <div class="fw-bold mb-2" style="font-size:.85rem">HR Assistant</div>
+                        <div class="chat-box" id="chat-box"></div>
+                        <div class="input-group mt-2">
+                            <input type="text" id="chat-input" class="form-control glass-input" placeholder="Ask AI anything…" style="font-size:.82rem">
+                            <button class="btn glow-btn text-white px-3" id="send-chat"><i class='bx bx-send'></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live RFID Feed -->
+            <div class="glass-card p-4">
+                <div class="section-header">
+                    <span class="section-title"><i class='bx bx-rss' style="color:var(--success)"></i> Live RFID Feed</span>
+                    <span class="status-badge badge-present"><span class="live-dot me-1"></span> Real-Time</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table glass-table mb-0">
+                        <thead>
+                            <tr><th>Employee</th><th>Department</th><th>Date</th><th>Check In</th><th>Status</th><th>Source</th></tr>
+                        </thead>
+                        <tbody id="live-rfid-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── VIEW: ATTENDANCE ──────────────────────── -->
+        <div class="view-section d-none" id="view-attendance">
+            <div class="glass-card p-4">
+                <div class="section-header mb-4">
+                    <span class="section-title">Attendance Logs</span>
+                    <div class="d-flex gap-2">
+                        <input type="date" class="form-control glass-input" style="width:auto;font-size:.82rem" id="filter-date">
+                        <button class="btn btn-sm glow-btn text-white" onclick="fetchLogsOrFallback(true)"><i class='bx bx-filter-alt'></i> Filter</button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table glass-table">
+                        <thead><tr><th>Employee</th><th>Department</th><th>Date</th><th>Check In</th><th>Check Out</th><th>Status</th></tr></thead>
+                        <tbody id="full-attendance-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── VIEW: AI INSIGHTS ─────────────────────── -->
+        <div class="view-section d-none" id="view-ai">
+            <div class="glass-card p-4 mb-4">
+                <div class="section-header">
+                    <span class="section-title"><i class='bx bx-brain' style="color:var(--cyan)"></i> Deep AI Analytics</span>
+                    <span class="status-badge badge-inprogress">Model: Groq / OpenAI</span>
+                </div>
+                <p class="text-muted mb-4" style="font-size:.85rem">Predictive models running on employee performance, absenteeism, and HR trends.</p>
+                <div id="extended-ai-content"></div>
+            </div>
+        </div>
+
+        <!-- ── VIEW: REPORTS ─────────────────────────── -->
+        <div class="view-section d-none" id="view-reports">
+            <div class="glass-card p-4">
+                <div class="section-header mb-4">
+                    <span class="section-title">Reports</span>
+                    <button class="btn glow-btn text-white" id="generate-report-btn">
+                        <i class='bx bx-plus'></i> Generate Report
+                    </button>
+                </div>
+                <p class="text-muted mb-4" style="font-size:.85rem">Generate PDF / Excel reports for HR compliance and board reviews.</p>
+                <div id="report-status"></div>
+                <div class="table-responsive">
+                    <table class="table glass-table">
+                        <thead><tr><th>Report ID</th><th>Type</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+                        <tbody id="reports-list">
+                            <tr><td colspan="5" class="text-center text-muted py-4">Click a nav item to load reports.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── VIEW: TICKETING ───────────────────────── -->
+        <div class="view-section d-none" id="view-ticketing">
+            <div class="glass-card p-4">
+                <div class="section-header mb-4">
+                    <span class="section-title">Internal Ticketing</span>
+                    <button class="btn btn-outline-light" id="new-ticket-btn" style="border-color:rgba(255,255,255,.15);font-size:.85rem">
+                        <i class='bx bx-plus'></i> New Ticket
+                    </button>
+                </div>
+                <div class="table-responsive">
+                    <table class="table glass-table">
+                        <thead><tr><th>Title</th><th>Creator</th><th>Department</th><th>Priority</th><th>Status</th></tr></thead>
+                        <tbody id="tickets-tbody">
+                            <tr><td colspan="5" class="text-center text-muted py-4"><span class="spinner-border spinner-border-sm"></span> Loading tickets…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /main-content -->
+</div><!-- /dashboard-screen -->
+
+<!-- ── Ticket Modal ───────────────────────────────── -->
+<div id="ticket-modal" class="nexus-modal-overlay d-none">
+    <div class="glass-card nexus-modal">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h5 class="fw-bold m-0">Create New Ticket</h5>
+            <button class="btn-close btn-close-white" id="close-ticket-modal"></button>
+        </div>
+        <div class="mb-3">
+            <label class="form-label text-muted" style="font-size:.8rem;font-weight:600">TITLE</label>
+            <input type="text" class="form-control glass-input" id="ticket-title" placeholder="Brief summary of the issue">
+        </div>
+        <div class="mb-3">
+            <label class="form-label text-muted" style="font-size:.8rem;font-weight:600">DESCRIPTION</label>
+            <textarea class="form-control glass-input" id="ticket-desc" rows="3" placeholder="Detailed description…"></textarea>
+        </div>
+        <div class="mb-4">
+            <label class="form-label text-muted" style="font-size:.8rem;font-weight:600">PRIORITY</label>
+            <select class="form-select glass-input" id="ticket-priority">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+                <option value="Critical">Critical</option>
+            </select>
+        </div>
+        <button class="btn glow-btn text-white w-100" id="submit-ticket">Submit Ticket</button>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<!-- config.js is loaded in <head> and sets window.NEXUS_API_BASE -->
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Railway deployment configuration
+# https://railway.app — PHP backend alternative to self-hosted VPS
+
+[build]
+builder = "nixpacks"
+
+[deploy]
+startCommand = "apache2-foreground"
+healthcheckPath = "/api/health"
+healthcheckTimeout = 30
+restartPolicyType = "on-failure"
+restartPolicyMaxRetries = 3
+
+[[services]]
+name = "nexus-api"

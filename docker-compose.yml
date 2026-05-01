@@ -1,0 +1,113 @@
+version: '3.9'
+
+services:
+  # ── Apache + PHP ──────────────────────────────────────────────────────────
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nexus_web
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    volumes:
+      - .:/var/www/html
+      - ./logs:/var/www/html/logs
+    environment:
+      APACHE_DOCUMENT_ROOT: /var/www/html/public
+      REDIS_HOST: redis
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-workforce_db}
+      DB_USER: ${DB_USER:-workforce_user}
+      DB_PASS: ${DB_PASS:-secretpassword}
+      JWT_SECRET: ${JWT_SECRET:-change_me_in_production}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ESP32_API_KEY: ${ESP32_API_KEY:-esp32_secret_key_123}
+      APP_ENV: ${APP_ENV:-production}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - nexus_net
+
+  # ── WebSocket Server ──────────────────────────────────────────────────────
+  websocket:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nexus_ws
+    restart: unless-stopped
+    command: php /var/www/html/bin/websocket.php
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/var/www/html
+    environment:
+      REDIS_HOST: redis
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-workforce_db}
+      DB_USER: ${DB_USER:-workforce_user}
+      DB_PASS: ${DB_PASS:-secretpassword}
+      JWT_SECRET: ${JWT_SECRET:-change_me_in_production}
+      WS_PORT: 8080
+      APP_ENV: ${APP_ENV:-production}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - nexus_net
+
+  # ── MySQL 8 ───────────────────────────────────────────────────────────────
+  db:
+    image: mysql:8.0
+    container_name: nexus_db
+    restart: unless-stopped
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpassword}
+      MYSQL_DATABASE: ${DB_NAME:-workforce_db}
+      MYSQL_USER: ${DB_USER:-workforce_user}
+      MYSQL_PASSWORD: ${DB_PASS:-secretpassword}
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+      - ./database/seed_demo_data.sql:/docker-entrypoint-initdb.d/02_seed.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-rootpassword}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - nexus_net
+
+  # ── Redis 7 ───────────────────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: nexus_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --save 60 1 --loglevel warning
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    networks:
+      - nexus_net
+
+volumes:
+  db_data:
+  redis_data:
+
+networks:
+  nexus_net:
+    driver: bridge

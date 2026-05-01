@@ -1,0 +1,36 @@
+# PHP dependencies
+/vendor/
+
+# Node dependencies
+/node_modules/
+
+# Environment files (secrets)
+.env
+.env.local
+.env.*.local
+
+# Logs
+/logs/*.log
+*.log
+
+# PID files
+*.pid
+.dev-server.pid
+.mock-backend.pid
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build output
+/dist/
+/build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Cache
+.cache/
