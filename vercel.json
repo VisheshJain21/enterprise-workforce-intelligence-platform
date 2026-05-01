@@ -1,18 +1,28 @@
 {
   "version": 2,
-  "buildCommand": "npm run build",
+  "buildCommand": "node build.js",
   "outputDirectory": "public",
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/api/auth/login",         "destination": "/api/auth/login" },
+    { "source": "/api/auth/logout",        "destination": "/api/auth/logout" },
+    { "source": "/api/attendance/logs",    "destination": "/api/attendance/logs" },
+    { "source": "/api/attendance/stats",   "destination": "/api/attendance/stats" },
+    { "source": "/api/ai/insights",        "destination": "/api/ai/insights" },
+    { "source": "/api/ai/chat",            "destination": "/api/ai/chat" },
+    { "source": "/api/tickets/list",       "destination": "/api/tickets/list" },
+    { "source": "/api/tickets/create",     "destination": "/api/tickets/create" },
+    { "source": "/api/reports/generate",   "destination": "/api/reports/generate" },
+    { "source": "/api/health",             "destination": "/api/health" },
+    { "source": "/(.*)",                   "destination": "/index.html" }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
         { "key": "X-Content-Type-Options",  "value": "nosniff" },
-        { "key": "X-Frame-Options",          "value": "DENY" },
-        { "key": "Referrer-Policy",          "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy",       "value": "geolocation=(), camera=(), microphone=()" }
+        { "key": "X-Frame-Options",         "value": "DENY" },
+        { "key": "Referrer-Policy",         "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy",      "value": "geolocation=(), camera=(), microphone=()" }
       ]
     },
     {
@@ -21,9 +31,5 @@
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]
     }
-  ],
-  "env": {
-    "NEXUS_API_BASE": "@nexus_api_base",
-    "NEXUS_WS_URL":   "@nexus_ws_url"
-  }
+  ]
 }

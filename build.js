@@ -2,19 +2,21 @@
 /**
  * Nexus Build Script
  * ──────────────────────────────────────────────────────────────────────
- * Injects environment variables into config.js before Vercel deploys.
- * Runs automatically via "npm run build" (called by vercel.json).
+ * Writes public/assets/js/config.js before Vercel serves the frontend.
  *
- * Env vars used:
- *   NEXUS_API_BASE  — Backend REST API URL  (e.g. https://api.yourdomain.com)
- *   NEXUS_WS_URL    — WebSocket server URL  (e.g. wss://api.yourdomain.com:8080)
+ * Strategy:
+ *   - On Vercel: API is same-origin → use relative path "/api"
+ *   - With custom backend: set NEXUS_API_BASE env var in Vercel dashboard
+ *   - WebSocket: optional, falls back to simulated live feed
  * ──────────────────────────────────────────────────────────────────────
  */
 
 const fs   = require('fs');
 const path = require('path');
 
-const API_BASE = process.env.NEXUS_API_BASE || 'http://localhost:8000/api';
+// On Vercel the API functions live at /api/* (same origin) — no env var needed.
+// But allow override for hybrid setups with a dedicated backend.
+const API_BASE = process.env.NEXUS_API_BASE || '/api';
 const WS_URL   = process.env.NEXUS_WS_URL   || '';
 
 const configPath = path.join(__dirname, 'public', 'assets', 'js', 'config.js');
@@ -30,6 +32,6 @@ window.NEXUS_WS_URL   = ${wsUrlJs};
 `;
 
 fs.writeFileSync(configPath, content, 'utf8');
-console.log(`✅ config.js generated`);
+console.log('✅ config.js generated');
 console.log(`   API_BASE = ${API_BASE}`);
-console.log(`   WS_URL   = ${WS_URL || '(none — will simulate)'}`);
+console.log(`   WS_URL   = ${WS_URL || '(none — live feed simulated)'}`);
