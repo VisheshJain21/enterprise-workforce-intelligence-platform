@@ -109,8 +109,10 @@ let chatReplyIdx = 0;
 // ── CORS Headers ─────────────────────────────────────────────────────────────
 function setCORS(res, origin) {
     const allowedOrigins = ['http://localhost:3000', 'http://localhost:8000', 'http://127.0.0.1:3000'];
-    const isVercel = /^https:\/\/[a-z0-9-]+\.vercel\.app$/.test(origin || '');
-    if (allowedOrigins.includes(origin) || isVercel) {
+    const isVercel  = /^https:\/\/[a-z0-9-]+\.vercel\.app$/.test(origin || '');
+    const isRender  = /^https:\/\/[a-z0-9-]+\.onrender\.com$/.test(origin || '');
+    const isCustom  = (process.env.ALLOWED_ORIGIN || '').split(',').map(s => s.trim()).includes(origin);
+    if (allowedOrigins.includes(origin) || isVercel || isRender || isCustom) {
         res.setHeader('Access-Control-Allow-Origin', origin);
         res.setHeader('Vary', 'Origin');
     } else {
