@@ -128,9 +128,9 @@
         <!-- ── VIEW: DASHBOARD ───────────────────────── -->
         <div class="view-section" id="view-dashboard">
 
-            <!-- Stat Cards: 2-col on mobile, 4-col on desktop -->
+            <!-- Stat Cards: 1-col mobile → 2-col tablet → 4-col desktop -->
             <div class="row g-2 g-md-3 mb-3 mb-md-4">
-                <div class="col-6 col-md-3">
+                <div class="col-12 col-md-6 col-lg-3">
                     <div class="glass-card stat-card">
                         <div class="stat-icon bg-primary-soft" style="color:var(--primary)"><i class='bx bx-group'></i></div>
                         <div>
@@ -140,7 +140,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-6 col-md-3">
+                <div class="col-12 col-md-6 col-lg-3">
                     <div class="glass-card stat-card">
                         <div class="stat-icon bg-success-soft" style="color:var(--success)"><i class='bx bx-check-circle'></i></div>
                         <div>
@@ -150,7 +150,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-6 col-md-3">
+                <div class="col-12 col-md-6 col-lg-3">
                     <div class="glass-card stat-card">
                         <div class="stat-icon bg-warning-soft" style="color:var(--warning)"><i class='bx bx-time'></i></div>
                         <div>
@@ -160,7 +160,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-6 col-md-3">
+                <div class="col-12 col-md-6 col-lg-3">
                     <div class="glass-card stat-card ai-glow">
                         <div class="stat-icon bg-info-soft" style="color:var(--cyan)"><i class='bx bx-brain'></i></div>
                         <div>
@@ -174,8 +174,8 @@
 
             <!-- Charts + AI Panel -->
             <div class="row g-2 g-md-3 mb-3 mb-md-4">
-                <!-- Line Chart -->
-                <div class="col-12 col-md-5">
+                <!-- Line Chart: full width mobile → 5/12 desktop -->
+                <div class="col-12 col-lg-5">
                     <div class="glass-card p-3 p-md-4 h-100">
                         <div class="section-header">
                             <span class="section-title">Weekly Attendance</span>
@@ -186,8 +186,8 @@
                         </div>
                     </div>
                 </div>
-                <!-- Doughnut Chart -->
-                <div class="col-12 col-md-3">
+                <!-- Doughnut Chart: full width mobile → 6-col tablet → 3/12 desktop -->
+                <div class="col-12 col-md-6 col-lg-3">
                     <div class="glass-card p-3 p-md-4 h-100">
                         <div class="section-header">
                             <span class="section-title">By Department</span>
@@ -197,8 +197,8 @@
                         </div>
                     </div>
                 </div>
-                <!-- AI Panel -->
-                <div class="col-12 col-md-4">
+                <!-- AI Panel: full width mobile → 6-col tablet → 4/12 desktop -->
+                <div class="col-12 col-md-6 col-lg-4">
                     <div class="glass-card p-3 p-md-4 h-100 ai-panel">
                         <div class="section-header">
                             <span class="section-title"><i class='bx bx-sparkles' style="color:var(--warning)"></i> AI Insights</span>
