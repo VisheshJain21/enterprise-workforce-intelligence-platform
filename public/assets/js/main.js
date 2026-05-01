@@ -158,9 +158,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ── Charts ────────────────────────────────────────────────────────────────
     function initWeeklyChart() {
-        const ctx = document.getElementById('attendanceChart')?.getContext('2d');
-        if (!ctx) return;
-        const grad = ctx.createLinearGradient(0, 0, 0, 300);
+        const canvas = document.getElementById('attendanceChart');
+        if (!canvas) return;
+        // Responsive height: shorter on mobile
+        const isMobile = window.innerWidth <= 768;
+        canvas.style.height = isMobile ? '160px' : '200px';
+        const ctx = canvas.getContext('2d');
+        const grad = ctx.createLinearGradient(0, 0, 0, isMobile ? 160 : 200);
         grad.addColorStop(0, 'rgba(67,97,238,0.55)');
         grad.addColorStop(1, 'rgba(67,97,238,0)');
 
@@ -169,46 +173,64 @@ document.addEventListener('DOMContentLoaded', () => {
             data: {
                 labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
                 datasets: [{
-                    label: 'Attendance Rate (%)',
+                    label: 'Attendance (%)',
                     data: [95, 92, 88, 94, 90, 45, 40],
                     borderColor: '#4361ee',
                     backgroundColor: grad,
-                    borderWidth: 2.5,
+                    borderWidth: 2,
                     tension: 0.45,
                     fill: true,
                     pointBackgroundColor: '#00f2fe',
                     pointBorderColor: '#fff',
                     pointBorderWidth: 2,
-                    pointRadius: 5,
+                    pointRadius: isMobile ? 3 : 5,
                 }, {
-                    label: 'Late Arrivals (%)',
+                    label: 'Late (%)',
                     data: [8, 12, 15, 10, 11, 3, 2],
                     borderColor: '#f59e0b',
                     backgroundColor: 'transparent',
                     borderWidth: 2,
                     borderDash: [5, 4],
                     tension: 0.4,
-                    pointRadius: 4,
+                    pointRadius: isMobile ? 2 : 4,
                     pointBackgroundColor: '#f59e0b',
                 }]
             },
             options: {
                 responsive: true,
+                maintainAspectRatio: false,
                 plugins: {
-                    legend: { display: true, labels: { color: '#adb5bd', font: { size: 11 } } },
-                    tooltip: { mode: 'index', intersect: false }
+                    legend: {
+                        display: true,
+                        labels: { color: '#adb5bd', font: { size: isMobile ? 9 : 11 }, boxWidth: 12 }
+                    },
+                    tooltip: {
+                        mode: 'index', intersect: false,
+                        position: 'nearest',
+                        callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw}%` }
+                    }
                 },
                 scales: {
-                    y: { beginAtZero: true, max: 100, grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#adb5bd' } },
-                    x: { grid: { display: false }, ticks: { color: '#adb5bd' } }
+                    y: {
+                        beginAtZero: true, max: 100,
+                        grid: { color: 'rgba(255,255,255,0.04)' },
+                        ticks: { color: '#adb5bd', font: { size: isMobile ? 9 : 11 }, maxTicksLimit: 5 }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#adb5bd', font: { size: isMobile ? 9 : 11 } }
+                    }
                 }
             }
         });
     }
 
     function initDeptChart() {
-        const ctx = document.getElementById('deptChart')?.getContext('2d');
-        if (!ctx) return;
+        const canvas = document.getElementById('deptChart');
+        if (!canvas) return;
+        const isMobile = window.innerWidth <= 768;
+        canvas.style.height = isMobile ? '160px' : '200px';
+        const ctx = canvas.getContext('2d');
         new Chart(ctx, {
             type: 'doughnut',
             data: {
@@ -217,15 +239,26 @@ document.addEventListener('DOMContentLoaded', () => {
                     data: [94, 87, 91, 89],
                     backgroundColor: ['#4361ee', '#7209b7', '#00b4d8', '#f59e0b'],
                     borderWidth: 0,
-                    hoverOffset: 8
+                    hoverOffset: 6
                 }]
             },
             options: {
                 responsive: true,
-                cutout: '70%',
+                maintainAspectRatio: false,
+                cutout: '68%',
                 plugins: {
-                    legend: { position: 'bottom', labels: { color: '#adb5bd', padding: 15, font: { size: 11 } } },
-                    tooltip: { callbacks: { label: (ctx) => ` ${ctx.label}: ${ctx.raw}%` } }
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            color: '#adb5bd',
+                            padding: isMobile ? 8 : 14,
+                            font: { size: isMobile ? 9 : 11 },
+                            boxWidth: 10
+                        }
+                    },
+                    tooltip: {
+                        callbacks: { label: (ctx) => ` ${ctx.label}: ${ctx.raw}%` }
+                    }
                 }
             }
         });
